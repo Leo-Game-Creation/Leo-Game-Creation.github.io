@@ -24,6 +24,7 @@ unity3d.com, 800106741, DIRECT
 # =========================================================
 vungle.com, 6a9b979d7a4c6baedc51c7ba, DIRECT, c107d686becd2d77
 liftoff.ai, 6a9b979d7a4c6baedc51c7ba,DIRECT,c107d686becd2d77
+liftoff.ai,[yourLiftoffPublisherAccountID],DIRECT,c107d686becd2d77
 
 # =========================================================
 # CONFIGURATION YANDEX ADS
@@ -750,3 +751,4 @@ zmaticoo.com,5135063,RESELLER
 zmaticoo.com,5135224,RESELLER
 zmaticoo.com,5135302,RESELLER
 zoomd.com,88478941,RESELLER
+media.net,8CUSC3UJ7,RESELLER
