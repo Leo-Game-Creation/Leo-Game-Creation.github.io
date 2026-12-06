@@ -584,3 +584,5 @@ my-cast.tv, 987033, RESELLER, 8c33fe1bd714ffd7
 smaato.com, 1100059345, RESELLER, 07bcf65f187117b4
 start.io, 131192070, RESELLER
 triplelift.com, 8614, RESELLER, 6c33edb13117fd86
+playdigo.com, 1965, RESELLER
+undertone.com, 4325, RESELLER
