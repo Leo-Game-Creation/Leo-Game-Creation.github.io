@@ -3,11 +3,43 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Brick Color Number</title>
+    <meta name="description" content="Brick Color Number — casse-briques néon rapide et addictif. Vise, casse, progresse ! Disponible sur Google Play.">
+    <title>Brick Color Number | LeoGame Création</title>
     <link rel="stylesheet" href="../css/style.css">
     <link rel="stylesheet" href="../css/cookies.css">
     <script src="../js/cookies.js" defer></script>
     <style>
+        .bcn-page { min-height: 100vh; background: #000000; }
+
+        .bcn-hero {
+            padding: 88px 20px 36px;
+            background: radial-gradient(circle at 50% 0%, rgba(255, 152, 0, 0.1), transparent 42%), #000000;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .bcn-hero-icon {
+            width: 96px;
+            height: 96px;
+            margin: 0 auto 18px;
+            border-radius: 22%;
+            border: 1px solid var(--border);
+            box-shadow: var(--glow);
+        }
+
+        .bcn-hero h1 {
+            font-size: clamp(32px, 5vw, 46px);
+            line-height: 1.12;
+            margin-bottom: 12px;
+            text-shadow: 0 0 22px rgba(255, 152, 0, 0.22);
+        }
+
+        .bcn-hero p {
+            max-width: 720px;
+            margin: 0 auto 22px;
+            color: var(--muted);
+            font-size: 18px;
+        }
+
         .google-play-badge {
             display: inline-block;
             width: 238.96px;
@@ -18,12 +50,12 @@
             margin: 0 auto;
         }
 
-        .brick-carousel-section {
+        .bcn-carousel-section {
             width: min(900px, calc(100% - 40px));
             margin: 40px auto;
         }
 
-        .brick-carousel-container {
+        .bcn-carousel-container {
             position: relative;
             min-height: 560px;
             display: flex;
@@ -36,12 +68,12 @@
             box-shadow: var(--shadow);
         }
 
-        .brick-carousel-wrapper {
+        .bcn-carousel-wrapper {
             position: relative;
             width: min(100%, 410px);
         }
 
-        .brick-carousel-images {
+        .bcn-carousel-images {
             position: relative;
             overflow: hidden;
             border: 1px solid var(--border);
@@ -49,23 +81,23 @@
             box-shadow: var(--glow);
         }
 
-        .brick-carousel-images img {
+        .bcn-carousel-images img {
             width: 100%;
             height: auto;
             display: none;
         }
 
-        .brick-carousel-images img.active {
+        .bcn-carousel-images img.active {
             display: block;
-            animation: brickFadeIn 0.35s ease-in-out;
+            animation: bcnFadeIn 0.35s ease-in-out;
         }
 
-        @keyframes brickFadeIn {
+        @keyframes bcnFadeIn {
             from { opacity: 0; }
             to { opacity: 1; }
         }
 
-        .brick-carousel-controls {
+        .bcn-carousel-controls {
             position: absolute;
             bottom: 14px;
             left: 50%;
@@ -75,23 +107,23 @@
             z-index: 10;
         }
 
-        .brick-carousel-dot {
+        .bcn-carousel-dot {
             width: 10px;
             height: 10px;
             padding: 0;
+            border: 1px solid var(--primary);
             border-radius: 50%;
             background: rgba(255, 152, 0, 0.25);
-            border: 1px solid var(--primary);
             cursor: pointer;
             transition: transform 0.2s ease, background 0.2s ease;
         }
 
-        .brick-carousel-dot.active {
+        .bcn-carousel-dot.active {
             background: var(--primary);
             transform: scale(1.25);
         }
 
-        .brick-carousel-nav {
+        .bcn-carousel-nav {
             position: absolute;
             top: 50%;
             transform: translateY(-50%);
@@ -100,9 +132,9 @@
             padding: 0;
             display: grid;
             place-items: center;
+            border: 1px solid var(--border);
             border-radius: 50%;
             background: rgba(18, 18, 26, 0.9);
-            border: 1px solid var(--border);
             color: var(--primary);
             cursor: pointer;
             font-size: 18px;
@@ -110,102 +142,190 @@
             z-index: 5;
         }
 
-        .brick-carousel-nav:hover {
+        .bcn-carousel-nav:hover {
             background: var(--surface-2);
             box-shadow: var(--glow);
         }
 
-        .brick-carousel-nav.prev { left: -20px; }
-        .brick-carousel-nav.next { right: -20px; }
+        .bcn-carousel-nav.prev { left: -20px; }
+        .bcn-carousel-nav.next { right: -20px; }
+
+        .bcn-features {
+            width: min(1100px, calc(100% - 40px));
+            margin: 10px auto 20px;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+        }
+
+        .bcn-feature {
+            padding: 26px;
+            background: linear-gradient(180deg, var(--surface-2), var(--surface));
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            text-align: left;
+        }
+
+        .bcn-feature h2 {
+            color: var(--primary);
+            margin-bottom: 12px;
+            font-size: 19px;
+        }
+
+        .bcn-feature p {
+            color: var(--muted);
+            line-height: 1.65;
+            font-size: 15px;
+        }
+
+        .bcn-cta {
+            width: min(720px, calc(100% - 40px));
+            margin: 36px auto 48px;
+            padding: 28px 22px;
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            background: radial-gradient(circle at 50% 0%, rgba(255, 152, 0, 0.08), transparent 60%), #000000;
+        }
+
+        .bcn-cta p {
+            max-width: 520px;
+            margin: 0 auto 16px;
+            color: var(--muted);
+        }
+
+        .bcn-note {
+            margin-top: 10px;
+            color: #777782;
+            font-size: 13px;
+        }
+
+        @media (max-width: 900px) {
+            .bcn-features { grid-template-columns: 1fr; }
+        }
 
         @media (max-width: 768px) {
-            .brick-carousel-section {
-                width: min(100% - 30px, 560px);
-            }
-
-            .brick-carousel-container {
-                min-height: 420px;
-                padding: 18px;
-            }
-
-            .brick-carousel-nav.prev { left: 5px; }
-            .brick-carousel-nav.next { right: 5px; }
+            .bcn-hero { padding: 72px 16px 28px; }
+            .bcn-hero p { font-size: 16px; }
+            .bcn-carousel-section { width: min(100% - 30px, 560px); }
+            .bcn-carousel-container { min-height: 420px; padding: 18px; }
+            .bcn-carousel-nav.prev { left: 5px; }
+            .bcn-carousel-nav.next { right: 5px; }
+            .google-play-badge { width: 180px; height: auto; }
         }
     </style>
 </head>
 <body>
+<div class="bcn-page">
 
 <a href="../index.html" class="back-fixed">← Retour</a>
 
-<header class="project-header">
+<header class="bcn-hero">
+    <img class="bcn-hero-icon" src="../images/brick-color-number/icon.jpg" alt="Icône de Brick Color Number">
     <h1>Brick Color Number</h1>
-</header>
-
-<div class="download-container">
+    <p>Casse-briques néon rapide et addictif. Vise, casse, progresse&nbsp;!</p>
     <a href="https://play.google.com/store/apps/details?id=com.leogame.brickcolornumber" target="_blank" rel="noopener noreferrer">
         <img class="google-play-badge"
              src="../images/GetItOnGooglePlay_Badge_Web_color_French.svg"
              alt="Disponible sur Google Play">
     </a>
-</div>
+</header>
 
-<section class="project">
-    <section class="brick-carousel-section" aria-label="Aperçu de Brick Color Number">
-        <div class="brick-carousel-container">
-            <div class="brick-carousel-wrapper">
-                <div class="brick-carousel-images">
-                    <img src="../images/neon-menu.jpg" alt="Brick Color Number — menu" class="active">
-                    <img src="../images/neon-settings.jpg" alt="Brick Color Number — paramètres">
-                    <img src="../images/neon-game.jpg" alt="Brick Color Number — gameplay">
+<main>
+    <section class="bcn-carousel-section" aria-label="Captures d'écran de Brick Color Number">
+        <div class="bcn-carousel-container">
+            <div class="bcn-carousel-wrapper">
+                <div class="bcn-carousel-images">
+                    <img src="../images/brick-color-number/screenshot-01.jpg" alt="Brick Color Number — écran d'accueil" class="active">
+                    <img src="../images/brick-color-number/screenshot-02.jpg" alt="Brick Color Number — partie en cours, briques numérotées">
+                    <img src="../images/brick-color-number/screenshot-03.jpg" alt="Brick Color Number — comment jouer">
+                    <img src="../images/brick-color-number/screenshot-04.jpg" alt="Brick Color Number — scores récents">
+                    <img src="../images/brick-color-number/screenshot-05.jpg" alt="Brick Color Number — boutique de récompenses">
                 </div>
 
-                <button class="brick-carousel-nav prev" type="button" onclick="changeBrickSlide(-1)" aria-label="Image précédente">❮</button>
-                <button class="brick-carousel-nav next" type="button" onclick="changeBrickSlide(1)" aria-label="Image suivante">❯</button>
+                <button class="bcn-carousel-nav prev" type="button" onclick="changeBcnSlide(-1)" aria-label="Image précédente">❮</button>
+                <button class="bcn-carousel-nav next" type="button" onclick="changeBcnSlide(1)" aria-label="Image suivante">❯</button>
 
-                <div class="brick-carousel-controls" aria-label="Sélection de l'image">
-                    <button class="brick-carousel-dot active" type="button" onclick="goToBrickSlide(0)" aria-label="Image 1"></button>
-                    <button class="brick-carousel-dot" type="button" onclick="goToBrickSlide(1)" aria-label="Image 2"></button>
-                    <button class="brick-carousel-dot" type="button" onclick="goToBrickSlide(2)" aria-label="Image 3"></button>
+                <div class="bcn-carousel-controls" aria-label="Sélection de l'image">
+                    <button class="bcn-carousel-dot active" type="button" onclick="goToBcnSlide(0)" aria-label="Image 1"></button>
+                    <button class="bcn-carousel-dot" type="button" onclick="goToBcnSlide(1)" aria-label="Image 2"></button>
+                    <button class="bcn-carousel-dot" type="button" onclick="goToBcnSlide(2)" aria-label="Image 3"></button>
+                    <button class="bcn-carousel-dot" type="button" onclick="goToBcnSlide(3)" aria-label="Image 4"></button>
+                    <button class="bcn-carousel-dot" type="button" onclick="goToBcnSlide(4)" aria-label="Image 5"></button>
                 </div>
             </div>
         </div>
     </section>
 
-    <p>
-        Brick color Number est un jeu d'arcade avec son style simple et épuré.
-    </p>
-</section>
+    <section class="bcn-features" aria-label="Le jeu">
+        <article class="bcn-feature">
+            <h2>Briques colorées et numérotées</h2>
+            <p>Tu contrôles une bille pour détruire des briques colorées. Chaque brique a une valeur&nbsp;: ta bille doit la toucher autant de fois que son numéro pour la faire disparaître.</p>
+        </article>
+        <article class="bcn-feature">
+            <h2>Vise, lance, rebondis</h2>
+            <p>Fais glisser ton doigt pour viser, lance la bille et regarde-la rebondir sur les murs et les briques. Gameplay simple, physique réaliste.</p>
+        </article>
+        <article class="bcn-feature">
+            <h2>Combos et angles</h2>
+            <p>Trouve l’angle parfait pour créer des combos, nettoyer le plateau et atteindre le meilleur score possible. Chaque rebond compte.</p>
+        </article>
+        <article class="bcn-feature">
+            <h2>Progression fluide</h2>
+            <p>D’abord des briques faciles à éliminer, puis des blocs plus solides, des couleurs variées et des configurations qui demandent réflexion, anticipation et réflexes.</p>
+        </article>
+        <article class="bcn-feature">
+            <h2>Nouveau look</h2>
+            <p>Le design a été retravaillé pour un rendu moins coloré, avec des graphismes épurés, des animations fluides et des effets de lumière. Une ambiance à la fois relaxante et stimulante.</p>
+        </article>
+        <article class="bcn-feature">
+            <h2>Mode score</h2>
+            <p>Repousse tes limites et bats ton record. Conçu pour les amateurs de jeux de bille et de casse-briques. Contient des publicités.</p>
+        </article>
+    </section>
+
+    <section class="bcn-cta" aria-label="Télécharger">
+        <p>Télécharge Brick Color Number sur Google Play.</p>
+        <a href="https://play.google.com/store/apps/details?id=com.leogame.brickcolornumber" target="_blank" rel="noopener noreferrer">
+            <img class="google-play-badge"
+                 src="../images/GetItOnGooglePlay_Badge_Web_color_French.svg"
+                 alt="Disponible sur Google Play">
+        </a>
+        <p class="bcn-note">Éditeur sur Google Play : Leo-Games.</p>
+    </section>
+</main>
 
 <footer>
-    © 2026 Leo Game —
+    © 2026 LeoGame Création — Tous droits réservés —
     <a href="../confidentialite.html">Politique de confidentialité</a> —
     <a href="../cgu-applications.html">Conditions des applications</a> —
     <a href="#gestion-cookies" class="js-open-cookie-settings">Gérer les cookies</a>
 </footer>
 
+</div>
+
 <script>
-    let currentBrickSlide = 0;
-    const brickSlides = document.querySelectorAll('.brick-carousel-images img');
-    const brickDots = document.querySelectorAll('.brick-carousel-dot');
+    let currentBcnSlide = 0;
+    const bcnSlides = document.querySelectorAll('.bcn-carousel-images img');
+    const bcnDots = document.querySelectorAll('.bcn-carousel-dot');
 
-    function showBrickSlide(index) {
-        brickSlides.forEach(slide => slide.classList.remove('active'));
-        brickDots.forEach(dot => dot.classList.remove('active'));
-        brickSlides[index].classList.add('active');
-        brickDots[index].classList.add('active');
-        currentBrickSlide = index;
+    function showBcnSlide(index) {
+        bcnSlides.forEach(slide => slide.classList.remove('active'));
+        bcnDots.forEach(dot => dot.classList.remove('active'));
+        bcnSlides[index].classList.add('active');
+        bcnDots[index].classList.add('active');
+        currentBcnSlide = index;
     }
 
-    function changeBrickSlide(direction) {
-        const newIndex = (currentBrickSlide + direction + brickSlides.length) % brickSlides.length;
-        showBrickSlide(newIndex);
+    function changeBcnSlide(direction) {
+        const newIndex = (currentBcnSlide + direction + bcnSlides.length) % bcnSlides.length;
+        showBcnSlide(newIndex);
     }
 
-    function goToBrickSlide(index) {
-        showBrickSlide(index);
+    function goToBcnSlide(index) {
+        showBcnSlide(index);
     }
 
-    setInterval(() => changeBrickSlide(1), 5000);
+    setInterval(() => changeBcnSlide(1), 5000);
 </script>
 
 </body>
