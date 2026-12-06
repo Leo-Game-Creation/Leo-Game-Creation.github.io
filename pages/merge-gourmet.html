@@ -9,6 +9,37 @@
     <link rel="stylesheet" href="../css/cookies.css">
     <script src="../js/cookies.js" defer></script>
     <style>
+        .mg-page { min-height: 100vh; background: #000000; }
+
+        .mg-hero {
+            padding: 88px 20px 36px;
+            background: radial-gradient(circle at 50% 0%, rgba(255, 152, 0, 0.1), transparent 42%), #000000;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .mg-hero-icon {
+            width: 96px;
+            height: 96px;
+            margin: 0 auto 18px;
+            border-radius: 22%;
+            border: 1px solid var(--border);
+            box-shadow: var(--glow);
+        }
+
+        .mg-hero h1 {
+            font-size: clamp(32px, 5vw, 46px);
+            line-height: 1.12;
+            margin-bottom: 12px;
+            text-shadow: 0 0 22px rgba(255, 152, 0, 0.22);
+        }
+
+        .mg-hero p {
+            max-width: 720px;
+            margin: 0 auto 22px;
+            color: var(--muted);
+            font-size: 18px;
+        }
+
         .google-play-badge {
             display: inline-block;
             width: 238.96px;
@@ -19,53 +50,251 @@
             margin: 0 auto;
         }
 
-        .download-container {
-            margin: 28px auto 0;
+        .mg-carousel-section {
+            width: min(900px, calc(100% - 40px));
+            margin: 40px auto;
         }
 
-        .merge-gourmet-icon {
-            width: 180px;
-            max-width: 50vw;
+        .mg-carousel-container {
+            position: relative;
+            min-height: 560px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 24px;
+            background: linear-gradient(180deg, var(--surface-2), var(--surface));
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+        }
+
+        .mg-carousel-wrapper {
+            position: relative;
+            width: min(100%, 410px);
+        }
+
+        .mg-carousel-images {
+            position: relative;
+            overflow: hidden;
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            box-shadow: var(--glow);
+        }
+
+        .mg-carousel-images img {
+            width: 100%;
             height: auto;
-            margin: 0 auto 24px;
-            border-radius: 22%;
+            display: none;
         }
 
-        .project p {
-            max-width: 640px;
-            margin-left: auto;
-            margin-right: auto;
-            margin-bottom: 16px;
+        .mg-carousel-images img.active {
+            display: block;
+            animation: mgFadeIn 0.35s ease-in-out;
+        }
+
+        @keyframes mgFadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .mg-carousel-controls {
+            position: absolute;
+            bottom: 14px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 9px;
+            z-index: 10;
+        }
+
+        .mg-carousel-dot {
+            width: 10px;
+            height: 10px;
+            padding: 0;
+            border-radius: 50%;
+            background: rgba(255, 152, 0, 0.25);
+            border: 1px solid var(--primary);
+            cursor: pointer;
+            transition: transform 0.2s ease, background 0.2s ease;
+        }
+
+        .mg-carousel-dot.active {
+            background: var(--primary);
+            transform: scale(1.25);
+        }
+
+        .mg-carousel-nav {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 42px;
+            height: 42px;
+            padding: 0;
+            display: grid;
+            place-items: center;
+            border-radius: 50%;
+            background: rgba(18, 18, 26, 0.9);
+            border: 1px solid var(--border);
+            color: var(--primary);
+            cursor: pointer;
+            font-size: 18px;
+            transition: background 0.2s ease, box-shadow 0.2s ease;
+            z-index: 5;
+        }
+
+        .mg-carousel-nav:hover {
+            background: var(--surface-2);
+            box-shadow: var(--glow);
+        }
+
+        .mg-carousel-nav.prev { left: -20px; }
+        .mg-carousel-nav.next { right: -20px; }
+
+        .mg-features {
+            width: min(1100px, calc(100% - 40px));
+            margin: 10px auto 20px;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+        }
+
+        .mg-feature {
+            padding: 26px;
+            background: linear-gradient(180deg, var(--surface-2), var(--surface));
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            text-align: left;
+        }
+
+        .mg-feature h2 {
+            color: var(--primary);
+            margin-bottom: 12px;
+            font-size: 19px;
+        }
+
+        .mg-feature p {
             color: var(--muted);
+            line-height: 1.65;
+            font-size: 15px;
+        }
+
+        .mg-cta {
+            width: min(720px, calc(100% - 40px));
+            margin: 36px auto 48px;
+            padding: 28px 22px;
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            background: radial-gradient(circle at 50% 0%, rgba(255, 152, 0, 0.08), transparent 60%), #000000;
+        }
+
+        .mg-cta p {
+            max-width: 520px;
+            margin: 0 auto 16px;
+            color: var(--muted);
+        }
+
+        .mg-note {
+            margin-top: 10px;
+            color: #777782;
+            font-size: 13px;
+        }
+
+        @media (max-width: 900px) {
+            .mg-features { grid-template-columns: 1fr; }
+        }
+
+        @media (max-width: 768px) {
+            .mg-hero { padding: 72px 16px 28px; }
+            .mg-hero p { font-size: 16px; }
+            .mg-carousel-section { width: min(100% - 30px, 560px); }
+            .mg-carousel-container { min-height: 420px; padding: 18px; }
+            .mg-carousel-nav.prev { left: 5px; }
+            .mg-carousel-nav.next { right: 5px; }
+            .google-play-badge { width: 180px; height: auto; }
         }
     </style>
 </head>
 <body>
+<div class="mg-page">
 
 <a href="../index.html" class="back-fixed">← Retour</a>
 
-<header class="project-header">
+<header class="mg-hero">
+    <img class="mg-hero-icon" src="../images/merge-gourmet.png" alt="Icône de Merge Gourmet">
     <h1>Merge Gourmet</h1>
-    <p>Fusionnez des ingrédients, cuisinez et bâtissez votre empire de restaurants !</p>
-</header>
-
-<div class="download-container">
+    <p>Fusionnez des ingrédients, cuisinez et bâtissez votre empire de restaurants&nbsp;!</p>
     <a href="https://play.google.com/store/apps/details?id=com.leogame.mergegourmet" target="_blank" rel="noopener noreferrer">
         <img class="google-play-badge"
              src="../images/GetItOnGooglePlay_Badge_Web_color_French.svg"
              alt="Disponible sur Google Play">
     </a>
-</div>
+</header>
 
-<section class="project">
-    <img class="merge-gourmet-icon" src="../images/merge-gourmet.png" alt="Icône de Merge Gourmet">
+<main>
+    <section class="mg-carousel-section" aria-label="Captures d'écran de Merge Gourmet">
+        <div class="mg-carousel-container">
+            <div class="mg-carousel-wrapper">
+                <div class="mg-carousel-images">
+                    <img src="../images/merge-gourmet/screenshot-01.jpg" alt="Merge Gourmet — écran titre" class="active">
+                    <img src="../images/merge-gourmet/screenshot-02.jpg" alt="Merge Gourmet — plateau de fusion à Paris">
+                    <img src="../images/merge-gourmet/screenshot-03.jpg" alt="Merge Gourmet — fusion d'ingrédients et commandes">
+                    <img src="../images/merge-gourmet/screenshot-04.jpg" alt="Merge Gourmet — carte, de ville en ville">
+                    <img src="../images/merge-gourmet/screenshot-05.jpg" alt="Merge Gourmet — restaurant à Marseille">
+                    <img src="../images/merge-gourmet/screenshot-06.jpg" alt="Merge Gourmet — rénovation et décoration">
+                </div>
 
-    <p>Merge Gourmet est un jeu de cuisine et de fusion. Devenez le chef ultime et bâtissez un empire de restaurants autour du monde.</p>
-    <p>Combinez des ingrédients sur le plateau, honorez les commandes de clients affamés pour gagner des pièces et des étoiles, dans un puzzle de fusion relaxant.</p>
-    <p>Améliorez cuisines et équipements. Voyagez de ville en ville (Paris, Marseille et d’autres), rénovez et décorez les terrasses de vos restaurants, et maîtrisez les spécialités locales.</p>
-    <p>Un mélange de fusion, de gestion de restaurant et de décoration. Gratuit et accessible à tous. Contient des publicités.</p>
-    <p>Éditeur sur Google Play : Leo-Games.</p>
-</section>
+                <button class="mg-carousel-nav prev" type="button" onclick="changeMgSlide(-1)" aria-label="Image précédente">❮</button>
+                <button class="mg-carousel-nav next" type="button" onclick="changeMgSlide(1)" aria-label="Image suivante">❯</button>
+
+                <div class="mg-carousel-controls" aria-label="Sélection de l'image">
+                    <button class="mg-carousel-dot active" type="button" onclick="goToMgSlide(0)" aria-label="Image 1"></button>
+                    <button class="mg-carousel-dot" type="button" onclick="goToMgSlide(1)" aria-label="Image 2"></button>
+                    <button class="mg-carousel-dot" type="button" onclick="goToMgSlide(2)" aria-label="Image 3"></button>
+                    <button class="mg-carousel-dot" type="button" onclick="goToMgSlide(3)" aria-label="Image 4"></button>
+                    <button class="mg-carousel-dot" type="button" onclick="goToMgSlide(4)" aria-label="Image 5"></button>
+                    <button class="mg-carousel-dot" type="button" onclick="goToMgSlide(5)" aria-label="Image 6"></button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="mg-features" aria-label="Le jeu">
+        <article class="mg-feature">
+            <h2>Fusionnez et cuisinez</h2>
+            <p>Combinez des ingrédients sur le plateau dans un puzzle de fusion relaxant, et devenez le chef ultime.</p>
+        </article>
+        <article class="mg-feature">
+            <h2>Commandes, pièces et étoiles</h2>
+            <p>Honorez les commandes de clients affamés pour gagner des pièces et des étoiles.</p>
+        </article>
+        <article class="mg-feature">
+            <h2>Cuisines et équipements</h2>
+            <p>Améliorez cuisines et équipements pour faire progresser votre restaurant.</p>
+        </article>
+        <article class="mg-feature">
+            <h2>De ville en ville</h2>
+            <p>Voyagez de ville en ville, de Paris à Marseille et d’autres, et bâtissez un empire de restaurants autour du monde.</p>
+        </article>
+        <article class="mg-feature">
+            <h2>Terrasses et spécialités</h2>
+            <p>Rénovez et décorez les terrasses de vos restaurants, et maîtrisez les spécialités locales.</p>
+        </article>
+        <article class="mg-feature">
+            <h2>Gratuit, avec publicités</h2>
+            <p>Un mélange de fusion, de gestion de restaurant et de décoration. Gratuit et accessible à tous. Contient des publicités.</p>
+        </article>
+    </section>
+
+    <section class="mg-cta" aria-label="Télécharger">
+        <p>Téléchargez Merge Gourmet sur Google Play.</p>
+        <a href="https://play.google.com/store/apps/details?id=com.leogame.mergegourmet" target="_blank" rel="noopener noreferrer">
+            <img class="google-play-badge"
+                 src="../images/GetItOnGooglePlay_Badge_Web_color_French.svg"
+                 alt="Disponible sur Google Play">
+        </a>
+        <p class="mg-note">Éditeur sur Google Play : Leo-Games.</p>
+    </section>
+</main>
 
 <footer>
     © 2026 LeoGame Création — Tous droits réservés —
@@ -73,6 +302,33 @@
     <a href="../cgu-applications.html">Conditions des applications</a> —
     <a href="#gestion-cookies" class="js-open-cookie-settings">Gérer les cookies</a>
 </footer>
+
+</div>
+
+<script>
+    let currentMgSlide = 0;
+    const mgSlides = document.querySelectorAll('.mg-carousel-images img');
+    const mgDots = document.querySelectorAll('.mg-carousel-dot');
+
+    function showMgSlide(index) {
+        mgSlides.forEach(slide => slide.classList.remove('active'));
+        mgDots.forEach(dot => dot.classList.remove('active'));
+        mgSlides[index].classList.add('active');
+        mgDots[index].classList.add('active');
+        currentMgSlide = index;
+    }
+
+    function changeMgSlide(direction) {
+        const newIndex = (currentMgSlide + direction + mgSlides.length) % mgSlides.length;
+        showMgSlide(newIndex);
+    }
+
+    function goToMgSlide(index) {
+        showMgSlide(index);
+    }
+
+    setInterval(() => changeMgSlide(1), 5000);
+</script>
 
 </body>
 </html>
